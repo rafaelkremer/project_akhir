@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import logo from "../../public/image/logo.png";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -30,9 +29,9 @@ export default function SiteHeader() {
           : "border-gray-200 bg-white"
       }`}
     >
-      <div className="mx-auto flex min-h-16 max-w-[1440px] items-center gap-5 px-4 sm:px-6 lg:gap-8 lg:px-10">
+      <div className="mx-auto flex min-h-16 max-w-360 items-center gap-5 px-4 sm:px-6 lg:gap-8 lg:px-10">
         <Link href="/" aria-label="Beranda" className="flex shrink-0 items-center">
-          <Image src={logo} alt="Logo toko" priority className="h-10 w-auto object-contain" />
+          <Image src="/image/logo.png" alt="Logo toko" priority className="h-10 w-auto object-contain" />
         </Link>
 
         <nav aria-label="Kategori" className="hidden shrink-0 items-center gap-6 md:flex">
@@ -47,7 +46,7 @@ export default function SiteHeader() {
           ))}
         </nav>
 
-        <div className="ml-auto hidden h-10 w-full max-w-[380px] items-center rounded-full bg-white/95 pl-4 text-[#777] sm:flex">
+        <div className="ml-auto hidden h-10 w-full max-w-95 items-center rounded-full bg-white/95 pl-4 text-[#777] sm:flex">
           <input
             type="search"
             aria-label="Cari produk"

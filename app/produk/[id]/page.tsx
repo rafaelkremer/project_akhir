@@ -5,6 +5,11 @@ import Link from "next/link";
 type Params = Promise<{
     id: string;
 }>
+
+export function generateStaticParams() {
+    return produkSaya.map((produk) => ({ id: String(produk.id) }));
+}
+
 const ProdukDetail = async ({params}: {params: Params}) => {
 const {id} = await params; 
 const produk = produkSaya.find((item) => item.id == parseInt(id));
